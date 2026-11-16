@@ -178,6 +178,17 @@ function itemIdFor(platform: MarketplacePlatform, url: URL) {
   ]);
 }
 
+export function isProductLinkAttempt(input: string) {
+  const trimmed = input.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return true;
+  }
+
+  return /(?:^|\/\/)(?:[\w-]+\.)?(?:weidian\.com|taobao\.com|1688\.com)(?:[/?#]|$)/i.test(
+    trimmed,
+  );
+}
+
 export function parseMarketplaceLink(input: string): MarketplaceLinkResult {
   const trimmed = input.trim();
   if (!trimmed || trimmed.length > 2000 || /\s/.test(trimmed)) {

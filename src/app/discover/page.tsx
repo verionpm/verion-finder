@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { CatalogSkeleton } from "@/components/catalog/catalog-skeleton";
 import { PageContainer } from "@/components/layout/page-container";
 import { parseCatalogQuery } from "@/lib/catalog";
+import { isProductLinkAttempt } from "@/lib/marketplace/parse-link";
 import { queryCatalog } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -44,7 +46,13 @@ export default function DiscoverPage({ searchParams }: DiscoverPageProps) {
 async function CatalogResults({
   searchParams,
 }: Pick<DiscoverPageProps, "searchParams">) {
-  const query = parseCatalogQuery(await searchParams);
+  const params = await searchParams;
+  const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
+  if (rawQuery && isProductLinkAttempt(rawQuery)) {
+    redirect(`/import?url=${encodeURIComponent(rawQuery)}`);
+  }
+
+  const query = parseCatalogQuery(params);
   const result = await queryCatalog(query);
 
   if (!result.ok) {

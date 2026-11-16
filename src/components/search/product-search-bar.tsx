@@ -6,9 +6,10 @@ import { ImagePlus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { isProductLinkAttempt } from "@/lib/marketplace/parse-link";
 
 const idleNotice =
-  "Keyword search filters published products. Image upload is not connected.";
+  "Keyword search filters published products. A marketplace URL starts an import. Image upload is not connected.";
 
 export function ProductSearchBar() {
   const router = useRouter();
@@ -21,6 +22,11 @@ export function ProductSearchBar() {
 
     if (!trimmed) {
       setNotice("Enter a keyword to search published products.");
+      return;
+    }
+
+    if (isProductLinkAttempt(trimmed)) {
+      router.push(`/import?url=${encodeURIComponent(trimmed)}`);
       return;
     }
 
@@ -49,7 +55,7 @@ export function ProductSearchBar() {
                   setNotice(idleNotice);
                 }
               }}
-              placeholder="Search products in English"
+              placeholder="Search in English or paste a product URL"
               autoComplete="off"
               className="h-11 border-0 bg-transparent px-1 shadow-none focus-visible:ring-0 md:text-base"
             />

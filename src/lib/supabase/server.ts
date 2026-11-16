@@ -1,9 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
+import { connection } from "next/server";
 import { cookies } from "next/headers";
 
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
 export async function createClient() {
+  // Supabase reads token expiry with Date.now(). That value is per request.
+  await connection();
   const cookieStore = await cookies();
   const { url, key } = getSupabaseEnv();
 

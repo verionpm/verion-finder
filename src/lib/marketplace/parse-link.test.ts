@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { isAdminAppMetadata } from "../admin/role.ts";
-import { parseMarketplaceLink } from "./parse-link.ts";
+import { isProductLinkAttempt, parseMarketplaceLink } from "./parse-link.ts";
 import { findStoredProduct } from "./product-identity.ts";
 
 const weidianId = "2830403013";
@@ -140,6 +140,14 @@ test("does not treat the same item id on two platforms as one product", () => {
   );
   assert.equal(findStoredProduct(products, "taobao", "2830403013"), null);
   assert.equal(findStoredProduct(products, "weidian", "522968001275"), null);
+});
+
+test("a pasted marketplace URL is not treated as a keyword", () => {
+  assert.equal(isProductLinkAttempt(`https://weidian.com/item.html?itemID=${weidianId}`), true);
+  assert.equal(isProductLinkAttempt("weidian.com/item.html?itemID=2830403013"), true);
+  assert.equal(isProductLinkAttempt("https://evil.example/item"), true);
+  assert.equal(isProductLinkAttempt("weidian hoodie"), false);
+  assert.equal(isProductLinkAttempt("1688 pants"), false);
 });
 
 test("administrator role comes only from app metadata", () => {

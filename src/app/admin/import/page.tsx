@@ -5,6 +5,7 @@ import { AdminDenied, AdminNav } from "@/components/admin/admin-access";
 import { ImportForm } from "@/components/admin/import-form";
 import { PageContainer } from "@/components/layout/page-container";
 import { getAdminAccess } from "@/lib/admin/access";
+import { importAvailability } from "@/lib/import/registry";
 
 export const metadata: Metadata = {
   title: "Import",
@@ -39,10 +40,12 @@ async function ImportScreen() {
       </p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight">Resolve a marketplace link</h1>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-        Paste a direct Weidian, Taobao, or 1688 product URL. The resolver checks
-        the stored catalog and does not open the link or create a product.
+        Paste a direct Weidian, Taobao, or 1688 product URL. Resolve it, preview the
+        listing, and save an approved draft. Mock data is for local development. A
+        live provider is contacted only after its documentation, authorization, and
+        response format have been verified.
       </p>
-      <ImportForm />
+      <ImportForm availability={importAvailability()} />
     </PageContainer>
   );
 }

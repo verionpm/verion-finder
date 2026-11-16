@@ -4,10 +4,16 @@ import { useActionState } from "react";
 import Link from "next/link";
 
 import { resolveMarketplaceLink, type ImportFormState } from "@/app/admin/actions";
+import { ImportPreview } from "@/components/admin/import-preview";
+import type { ImportAvailability } from "@/lib/import/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export function ImportForm() {
+export function ImportForm({
+  availability,
+}: {
+  availability: ImportAvailability;
+}) {
   const [state, action, pending] = useActionState<ImportFormState, FormData>(
     resolveMarketplaceLink,
     null,
@@ -37,7 +43,7 @@ export function ImportForm() {
       {parsed ? (
         <div className="mt-8 rounded-2xl border border-border p-6" role="status">
           {parsed.success ? (
-            <ResolvedLink state={state} />
+            <ResolvedLink state={state} availability={availability} />
           ) : (
             <>
               <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
@@ -56,7 +62,13 @@ export function ImportForm() {
   );
 }
 
-function ResolvedLink({ state }: { state: ImportFormState }) {
+function ResolvedLink({
+  state,
+  availability,
+}: {
+  state: ImportFormState;
+  availability: ImportAvailability;
+}) {
   if (!state?.parsed.success) {
     return null;
   }
@@ -102,8 +114,7 @@ function ResolvedLink({ state }: { state: ImportFormState }) {
           <>
             <h2 className="text-2xl font-semibold tracking-tight">Ready for import</h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              No stored product uses this platform and item id. Import has not started,
-              and no product details were created.
+              No stored product uses this platform and item id. Import has not started.
             </p>
           </>
         ) : (
@@ -112,6 +123,22 @@ function ResolvedLink({ state }: { state: ImportFormState }) {
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{lookup.message}</p>
           </>
         )}
+        {lookup ? (
+          <ImportPreview
+            url={parsed.canonicalUrl}
+            availability={availability}
+            identityKnown={lookup.ok}
+            existing={
+              lookup.ok && lookup.product
+                ? {
+                    id: lookup.product.id,
+                    title: lookup.product.title,
+                    status: lookup.product.status,
+                  }
+                : null
+            }
+          />
+        ) : null}
       </div>
     </>
   );
