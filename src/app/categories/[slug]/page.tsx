@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
-import { ComingSoon } from "@/components/layout/coming-soon";
 import { categories, getCategory } from "@/lib/navigation";
 
 type CategoryPageProps = {
@@ -21,7 +20,7 @@ export async function generateMetadata({
   return {
     title: category?.label ?? "Category",
     description: category
-      ? `${category.label} is a placeholder category. No products are listed yet.`
+      ? `${category.label} in the demonstration catalog.`
       : "Category placeholder.",
   };
 }
@@ -34,11 +33,5 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  return (
-    <ComingSoon
-      eyebrow={category.label}
-      title={`${category.label} is coming soon`}
-      description={`${category.description} This category is a placeholder. No products are listed yet.`}
-    />
-  );
+  redirect(`/discover?category=${category.slug}`);
 }

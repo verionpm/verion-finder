@@ -16,6 +16,10 @@ function isActive(pathname: string, href: string) {
     return pathname === "/";
   }
 
+  if (href === "/discover") {
+    return pathname === "/discover" || pathname.startsWith("/product/");
+  }
+
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

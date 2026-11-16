@@ -1,5 +1,5 @@
 export const mainNav = [
-  { href: "/", label: "Discover" },
+  { href: "/discover", label: "Discover" },
   { href: "/qc-finder", label: "QC Finder" },
   { href: "/image-search", label: "Image Search" },
   { href: "/categories", label: "Categories" },

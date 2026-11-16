@@ -26,7 +26,7 @@ export function ComingSoon({
           {description}
         </p>
         <Link
-          href="/"
+          href="/discover"
           className={cn(buttonVariants({ variant: "outline" }), "mt-8 h-11 rounded-full px-5")}
         >
           Back to Discover

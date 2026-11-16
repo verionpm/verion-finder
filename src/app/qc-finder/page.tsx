@@ -5,14 +5,14 @@ import { ComingSoon } from "@/components/layout/coming-soon";
 export const metadata: Metadata = {
   title: "QC Finder",
   description:
-    "QC Finder will show real warehouse inspection photos. None are loaded yet.",
+    "A full QC Finder is not connected. Sample inspection frames are on demonstration product pages.",
 };
 
 export default function QcFinderPage() {
   return (
     <ComingSoon
       title="QC Finder"
-      description="This is where you will explore real warehouse inspection photos. The page is a placeholder. No photos, products, or inspections are available yet."
+      description="A full QC Finder is not connected yet. Open a demonstration product from Discover to view sample front, back, and detail frames. Those frames are not real warehouse photos."
     />
   );
 }

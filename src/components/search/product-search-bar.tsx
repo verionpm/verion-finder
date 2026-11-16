@@ -1,15 +1,17 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ImagePlus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const idleNotice =
-  "Search and image upload are not connected. Nothing is sent anywhere.";
+  "Keyword search filters the demonstration catalog. Image upload is not connected.";
 
 export function ProductSearchBar() {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState(idleNotice);
 
@@ -17,11 +19,12 @@ export function ProductSearchBar() {
     event.preventDefault();
     const trimmed = query.trim();
 
-    setNotice(
-      trimmed.length > 0
-        ? `"${trimmed}" was not searched. Product search is not connected yet.`
-        : "Enter a product name. Search is not connected yet.",
-    );
+    if (!trimmed) {
+      setNotice("Enter a keyword to search the demonstration catalog.");
+      return;
+    }
+
+    router.push(`/discover?q=${encodeURIComponent(trimmed)}`);
   }
 
   return (

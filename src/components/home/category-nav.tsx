@@ -20,15 +20,15 @@ export function CategoryNav() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-            Each category opens a placeholder page. Product lists are not
-            connected yet.
+            Each category opens the demonstration catalog. The products there
+            are samples.
           </p>
         </div>
         <ul className="mt-10 flex gap-3 overflow-x-auto pb-1">
           {categories.map((category) => (
             <li key={category.slug} className="shrink-0">
               <Link
-                href={`/categories/${category.slug}`}
+                href={`/discover?category=${category.slug}`}
                 className="inline-flex h-12 items-center rounded-full border border-border px-5 text-sm transition-colors duration-200 hover:border-foreground hover:bg-foreground hover:text-background"
               >
                 {category.label}
