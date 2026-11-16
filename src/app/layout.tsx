@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PageContainer } from "@/components/layout/page-container";
+import { Logo } from "@/components/layout/logo";
 
 import "./globals.css";
 
@@ -32,7 +35,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
+        <Suspense
+          fallback={
+            <header className="sticky top-0 z-50 border-b border-border bg-background">
+              <PageContainer className="flex h-16 items-center">
+                <Logo />
+              </PageContainer>
+            </header>
+          }
+        >
+          <SiteHeader />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>

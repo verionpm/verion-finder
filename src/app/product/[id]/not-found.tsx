@@ -6,13 +6,13 @@ export default function ProductNotFound() {
   return (
     <PageContainer className="py-20 sm:py-28">
       <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">
-        Demonstration catalog
+        Catalog
       </p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight">
-        This product is not in the sample catalog
+        This product is not published
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-        The demonstration list does not include this id.
+        No published product matches this address.
       </p>
       <Link
         href="/discover"

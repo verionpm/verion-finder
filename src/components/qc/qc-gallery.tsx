@@ -3,18 +3,18 @@
 import { useState } from "react";
 
 import { ImageGallery } from "@/components/media/image-gallery";
-import { qcFrames, type DemoQcBatch } from "@/lib/demo-products";
+import type { QcBatchView } from "@/lib/product-record";
 import { formatDemoDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export function QcGallery({ batches }: { batches: DemoQcBatch[] }) {
+export function QcGallery({ batches }: { batches: QcBatchView[] }) {
   const [batchId, setBatchId] = useState(batches[0]?.id ?? "");
   const batch = batches.find((item) => item.id === batchId) ?? batches[0];
 
   if (!batch) {
     return (
       <p className="text-sm text-muted-foreground">
-        No demonstration QC batch is stored for this product.
+        No QC batch is stored for this product.
       </p>
     );
   }
@@ -23,13 +23,14 @@ export function QcGallery({ batches }: { batches: DemoQcBatch[] }) {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,28rem)_1fr] lg:items-start">
       <ImageGallery
         key={batch.id}
-        frames={qcFrames(batch)}
+        frames={batch.frames}
         labelledBy="qc-heading"
       />
       <div>
         <p className="text-sm leading-6 text-muted-foreground">
-          Demonstration inspection data. These frames, weights, and dates are
-          samples. They are not warehouse photos or real measurements.
+          Inspection records stored for this product. Empty frames have no
+          photograph. Weights and dates are shown only when the record includes
+          them.
         </p>
         {batches.length > 1 ? (
           <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="QC size variants">
@@ -59,7 +60,7 @@ export function QcGallery({ batches }: { batches: DemoQcBatch[] }) {
             <dt className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
               Size variant
             </dt>
-            <dd className="text-sm">{batch.size}</dd>
+            <dd className="text-sm">{batch.size ?? "Not recorded"}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-6 py-4">
             <dt className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
@@ -67,8 +68,8 @@ export function QcGallery({ batches }: { batches: DemoQcBatch[] }) {
             </dt>
             <dd className="text-sm">
               {batch.weightGrams === null
-                ? "Not included in this demo batch"
-                : `${batch.weightGrams} g demo weight`}
+                ? "Not recorded"
+                : `${batch.weightGrams} g`}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-6 py-4">
@@ -77,8 +78,8 @@ export function QcGallery({ batches }: { batches: DemoQcBatch[] }) {
             </dt>
             <dd className="text-sm">
               {batch.inspectedOn
-                ? `${formatDemoDate(batch.inspectedOn)} demo date`
-                : "Not included in this demo batch"}
+                ? formatDemoDate(batch.inspectedOn)
+                : "Not recorded"}
             </dd>
           </div>
         </dl>

@@ -7,7 +7,7 @@ import { categories } from "@/lib/navigation";
 export const metadata: Metadata = {
   title: "Categories",
   description:
-    "Open a category in the demonstration catalog. These are sample products.",
+    "Open a category in the published catalog.",
 };
 
 export default function CategoriesPage() {
@@ -21,8 +21,7 @@ export default function CategoriesPage() {
           Browse by category
         </h1>
         <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-          Each category opens the demonstration catalog with that filter
-          already applied. The products are samples.
+          Each category opens Discover with that filter already applied.
         </p>
       </div>
       <ul className="mt-12 divide-y divide-border border-y border-border">

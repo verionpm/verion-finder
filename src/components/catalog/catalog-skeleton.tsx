@@ -1,7 +1,7 @@
 export function CatalogSkeleton() {
   return (
     <div aria-busy="true" className="mt-10">
-      <p className="sr-only">Loading demonstration products.</p>
+      <p className="sr-only">Loading published products.</p>
       <div className="h-14 rounded-full bg-neutral-100 motion-reduce:animate-none animate-pulse" />
       <div className="mt-6 h-10 rounded-full bg-neutral-100 motion-reduce:animate-none animate-pulse" />
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const idleNotice =
-  "Keyword search filters the demonstration catalog. Image upload is not connected.";
+  "Keyword search filters published products. Image upload is not connected.";
 
 export function ProductSearchBar() {
   const router = useRouter();
@@ -20,7 +20,7 @@ export function ProductSearchBar() {
     const trimmed = query.trim();
 
     if (!trimmed) {
-      setNotice("Enter a keyword to search the demonstration catalog.");
+      setNotice("Enter a keyword to search published products.");
       return;
     }
 

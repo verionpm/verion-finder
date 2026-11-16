@@ -2,28 +2,35 @@ import Link from "next/link";
 
 import { DemoFrame } from "@/components/media/demo-frame";
 import { formatCny } from "@/lib/format";
-import { getCategory } from "@/lib/navigation";
-import { qcPhotoCount, type DemoProduct } from "@/lib/demo-products";
+import { categoryLabel, type CatalogProduct } from "@/lib/product-record";
 
 export function ProductCard({
   product,
   index,
   href,
 }: {
-  product: DemoProduct;
+  product: CatalogProduct;
   index: number;
   href?: string;
 }) {
-  const category = getCategory(product.category)?.label ?? product.category;
+  const category = categoryLabel(product.category);
   const body = (
     <>
       <div className="overflow-hidden rounded-2xl border border-border bg-neutral-100 transition-colors duration-300 group-hover:border-foreground/40">
         <div className="relative aspect-[3/4]">
-          <DemoFrame
-            label={category}
-            variant={index}
-            className="absolute inset-0 origin-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
+          {product.coverImageUrl ? (
+            <img
+              src={product.coverImageUrl}
+              alt=""
+              className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          ) : (
+            <DemoFrame
+              label={category}
+              variant={index}
+              className="absolute inset-0 origin-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          )}
         </div>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
@@ -38,7 +45,7 @@ export function ProductCard({
         <p className="text-sm tabular-nums">{formatCny(product.priceCny)}</p>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
-        {qcPhotoCount(product)} demo QC photos
+        {product.qcPhotoCount} QC photos
       </p>
     </>
   );

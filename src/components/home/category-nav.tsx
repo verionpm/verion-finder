@@ -20,8 +20,7 @@ export function CategoryNav() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-            Each category opens the demonstration catalog. The products there
-            are samples.
+            Each category opens Discover with that filter already applied.
           </p>
         </div>
         <ul className="mt-10 flex gap-3 overflow-x-auto pb-1">

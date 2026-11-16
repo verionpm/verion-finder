@@ -6,12 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   catalogHref,
-  filterCatalog,
   priceFilters,
   sortOptions,
   type CatalogQuery,
 } from "@/lib/catalog";
-import { demoProducts } from "@/lib/demo-products";
+import type { CatalogProduct } from "@/lib/product-record";
 import { categories } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -40,8 +39,17 @@ function FilterLink({
   );
 }
 
-export function CatalogBrowser({ query }: { query: CatalogQuery }) {
-  const products = filterCatalog(query);
+export function CatalogBrowser({
+  query,
+  products,
+  publishedCount,
+  error,
+}: {
+  query: CatalogQuery;
+  products: CatalogProduct[];
+  publishedCount: number;
+  error: string | null;
+}) {
   const filtersActive =
     query.q.length > 0 ||
     query.category !== "all" ||
@@ -61,7 +69,7 @@ export function CatalogBrowser({ query }: { query: CatalogQuery }) {
           <input type="hidden" name="sort" value={query.sort} />
         ) : null}
         <label htmlFor="catalog-search" className="sr-only">
-          Search demonstration products
+          Search published products
         </label>
         <div className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-background pr-1.5 pl-4 transition-colors duration-200 focus-within:border-foreground">
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -69,7 +77,7 @@ export function CatalogBrowser({ query }: { query: CatalogQuery }) {
             id="catalog-search"
             name="q"
             defaultValue={query.q}
-            placeholder="Search the demonstration catalog"
+            placeholder="Search published products"
             maxLength={80}
             className="h-11 border-0 bg-transparent px-1 shadow-none focus-visible:ring-0 md:text-base"
           />
@@ -138,9 +146,11 @@ export function CatalogBrowser({ query }: { query: CatalogQuery }) {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" role="status">
-          {`Showing ${products.length} of ${demoProducts.length} demonstration products${
-            query.q ? ` for “${query.q}”` : ""
-          }.`}
+          {error
+            ? "The catalog could not be loaded."
+            : `Showing ${products.length} of ${publishedCount} published products${
+                query.q ? ` for “${query.q}”` : ""
+              }.`}
         </p>
         {filtersActive ? (
           <Link
@@ -152,16 +162,27 @@ export function CatalogBrowser({ query }: { query: CatalogQuery }) {
         ) : null}
       </div>
 
-      {products.length === 0 ? (
+      {error ? (
         <div className="mt-8 rounded-2xl border border-dashed border-border px-6 py-16 text-center">
           <h2 className="text-2xl font-semibold tracking-tight">
-            No demonstration products match
+            Catalog unavailable
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
+            {error}
+          </p>
+        </div>
+      ) : products.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-dashed border-border px-6 py-16 text-center">
+          <h2 className="text-2xl font-semibold tracking-tight">
+            No published products match
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
             {query.q
-              ? `Nothing in the sample catalog matches “${query.q}”.`
-              : "Nothing in the sample catalog matches these filters."}{" "}
-            Try another keyword, or clear the filters.
+              ? `Nothing published matches “${query.q}”.`
+              : publishedCount === 0
+                ? "The database has no published products yet."
+                : "Nothing published matches these filters."}{" "}
+            {publishedCount > 0 ? "Try another keyword, or clear the filters." : ""}
           </p>
           <Link
             href="/discover"

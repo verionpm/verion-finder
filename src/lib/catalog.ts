@@ -1,5 +1,5 @@
-import { demoProducts, qcPhotoCount, type DemoProduct } from "@/lib/demo-products";
-import { getCategory } from "@/lib/navigation";
+import { getCategory } from "./navigation.ts";
+import { categoryLabel, type CatalogProduct } from "./product-record.ts";
 
 export const priceFilters = [
   { id: "any", label: "Any price" },
@@ -84,33 +84,45 @@ export function catalogHref(
   return search ? `/discover?${search}` : "/discover";
 }
 
-function inPriceBand(price: number, filter: PriceFilter) {
+export function priceBounds(filter: PriceFilter) {
   if (filter === "under-100") {
-    return price < 100;
+    return { min: null, max: 99.99 };
   }
   if (filter === "100-299") {
-    return price >= 100 && price <= 299;
+    return { min: 100, max: 299 };
   }
   if (filter === "300-499") {
-    return price >= 300 && price <= 499;
+    return { min: 300, max: 499 };
   }
   if (filter === "500-plus") {
-    return price >= 500;
+    return { min: 500, max: null };
+  }
+  return { min: null, max: null };
+}
+
+function inPriceBand(price: number, filter: PriceFilter) {
+  const bounds = priceBounds(filter);
+  if (bounds.min !== null && price < bounds.min) {
+    return false;
+  }
+  if (bounds.max !== null && price > bounds.max) {
+    return false;
   }
   return true;
 }
 
-function matchesQuery(product: DemoProduct, q: string) {
+function matchesQuery(product: CatalogProduct, q: string) {
   const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (tokens.length === 0) {
     return true;
   }
 
-  const category = getCategory(product.category)?.label ?? product.category;
   const haystack = [
     product.name,
+    product.rawTitleZh,
     product.seller,
-    category,
+    categoryLabel(product.category),
+    product.category,
     ...product.colors,
     ...product.sizes,
   ]
@@ -120,8 +132,8 @@ function matchesQuery(product: DemoProduct, q: string) {
   return tokens.every((token) => haystack.includes(token));
 }
 
-export function filterCatalog(query: CatalogQuery) {
-  const matched = demoProducts.filter((product) => {
+export function filterCatalog(products: CatalogProduct[], query: CatalogQuery) {
+  const matched = products.filter((product) => {
     const categoryOk =
       query.category === "all" || product.category === query.category;
     return (
@@ -138,9 +150,11 @@ export function filterCatalog(query: CatalogQuery) {
   } else if (query.sort === "price-desc") {
     sorted.sort((a, b) => b.priceCny - a.priceCny);
   } else if (query.sort === "qc") {
-    sorted.sort((a, b) => qcPhotoCount(b) - qcPhotoCount(a));
+    sorted.sort((a, b) => b.qcPhotoCount - a.qcPhotoCount);
   } else if (query.sort === "name") {
     sorted.sort((a, b) => a.name.localeCompare(b.name));
+  } else {
+    sorted.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
 
   return sorted;

@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: category?.label ?? "Category",
     description: category
-      ? `${category.label} in the demonstration catalog.`
+      ? `${category.label} in the published catalog.`
       : "Category placeholder.",
   };
 }
